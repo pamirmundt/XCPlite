@@ -1349,7 +1349,8 @@ void A2lCreateMap_(const char *symbol_name, tA2lTypeId type_id, const void *ptr,
         if ((gA2lMode & A2L_MODE_AUTO_GROUPS)) {
             A2lAddToGroup(pname);
         }
-        fprintf(gA2lFile, "/begin CHARACTERISTIC %s \"%s\" MAP 0x%X %s 0 NO_COMPU_METHOD %g %g", pname, comment, addr, A2lGetA2lRecordLayoutName(type_id), min, max);
+        fprintf(gA2lFile, "/begin CHARACTERISTIC %s \"%s\" MAP 0x%X %s 0 %s %g %g", pname, comment, addr, A2lGetA2lRecordLayoutName(type_id),
+                getConversion(unit, NULL, NULL), min, max);
         if (x_axis == NULL) {
             fprintf(gA2lFile, " /begin AXIS_DESCR FIX_AXIS %s NO_COMPU_METHOD %u 0 %u FIX_AXIS_PAR_DIST 0 1 %u /end AXIS_DESCR", A2lGetInputQuantity_x(), xdim, xdim - 1, xdim);
         } else {
@@ -1380,7 +1381,8 @@ void A2lCreateCurve_(const char *symbol_name, tA2lTypeId type_id, const void *pt
         if ((gA2lMode & A2L_MODE_AUTO_GROUPS)) {
             A2lAddToGroup(pname);
         }
-        fprintf(gA2lFile, "/begin CHARACTERISTIC %s \"%s\" CURVE 0x%X %s 0 NO_COMPU_METHOD %g %g", pname, comment, addr, A2lGetA2lRecordLayoutName(type_id), min, max);
+        fprintf(gA2lFile, "/begin CHARACTERISTIC %s \"%s\" CURVE 0x%X %s 0 %s %g %g", pname, comment, addr, A2lGetA2lRecordLayoutName(type_id),
+                getConversion(unit, NULL, NULL), min, max);
         if (x_axis == NULL) {
             fprintf(gA2lFile, " /begin AXIS_DESCR FIX_AXIS %s NO_COMPU_METHOD %u 0 %u FIX_AXIS_PAR_DIST 0 1 %u /end AXIS_DESCR", A2lGetInputQuantity_x(), xdim, xdim - 1, xdim);
         } else {
@@ -1406,8 +1408,8 @@ void A2lCreateAxis_(const char *symbol_name, tA2lTypeId type_id, const void *ptr
         if ((gA2lMode & A2L_MODE_AUTO_GROUPS)) {
             A2lAddToGroup(pname);
         }
-        fprintf(gA2lFile, "/begin AXIS_PTS %s \"%s\" 0x%X %s A_%s 0 NO_COMPU_METHOD %u %g %g", pname, comment, addr, A2lGetInputQuantity_x(), A2lGetA2lRecordLayoutName(type_id),
-                xdim, min, max);
+        fprintf(gA2lFile, "/begin AXIS_PTS %s \"%s\" 0x%X %s A_%s 0 %s %u %g %g", pname, comment, addr, A2lGetInputQuantity_x(), A2lGetA2lRecordLayoutName(type_id),
+                getConversion(unit, NULL, NULL), xdim, min, max);
         printPhysUnit(gA2lFile, unit);
         printAddrExt(ext);
         A2lCreateMeasurement_IF_DATA();
