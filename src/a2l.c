@@ -1174,7 +1174,7 @@ void A2lCreateMeasurement_(const char *instance_name, const char *symbol_name, t
             max = phys_max;
             conv = getConversion(unit_or_conversion, NULL, NULL);
         }
-        fprintf(gA2lFile, "/begin MEASUREMENT %s \"%s\" %s %s 0 0 %g %g ", pname, comment, A2lGetA2lTypeName(type_id), conv, min, max);
+        fprintf(gA2lFile, "/begin MEASUREMENT %s \"%s\" %s %s 0 0 %.10g %.10g ", pname, comment, A2lGetA2lTypeName(type_id), conv, min, max);
         if (dim > 1) {
             fprintf(gA2lFile, "MATRIX_DIM %u ", dim);
         }
